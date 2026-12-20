@@ -1,0 +1,28 @@
+{
+  "name": "dontgetkill",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Mobile-first multiplayer maze survival game",
+  "workspaces": [
+    "packages/shared",
+    "apps/server",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,magenta \"npm run dev -w @maze/server\" \"npm run dev -w @maze/web\"",
+    "dev:server": "npm run dev -w @maze/server",
+    "dev:web": "npm run dev -w @maze/web",
+    "build": "npm run build -w @maze/shared && npm run build -w @maze/server && npm run build -w @maze/web",
+    "typecheck": "npm run typecheck -w @maze/shared && npm run typecheck -w @maze/server && npm run typecheck -w @maze/web",
+    "test": "npm run test -w @maze/shared && npm run test -w @maze/server"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
